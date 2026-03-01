@@ -1,0 +1,228 @@
+<!DOCTYPE html>  
+<html lang="ro">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Un Univers Doar Pentru Tine ❤️</title>  
+  
+<style>  
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}  
+body{  
+    background:#000;  
+    overflow:hidden;  
+    color:white;  
+}  
+  
+/* INTRO TEXT TYPEWRITER */  
+.intro{  
+    position:fixed;  
+    width:100%;  
+    height:100%;  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    text-align:center;  
+    padding:20px;  
+    background:black;  
+    z-index:5;  
+}  
+.intro h1{  
+    font-size:26px;  
+    max-width:500px;  
+    line-height:1.6;  
+}  
+  
+/* CARD */  
+.card{  
+    position:absolute;  
+    top:50%;  
+    left:50%;  
+    transform:translate(-50%,-50%);  
+    text-align:center;  
+    opacity:0;  
+    transition:2s;  
+}  
+.card.show{opacity:1}  
+  
+/* REALISTIC HEART */  
+.heart{  
+    width:180px;  
+    height:160px;  
+    position:relative;  
+    margin:0 auto 20px auto;  
+}  
+.heart::before,  
+.heart::after{  
+    content:"";  
+    position:absolute;  
+    width:100px;  
+    height:160px;  
+    background:linear-gradient(to bottom,#ff1a75,#b30059);  
+    border-radius:100px 100px 0 0;  
+}  
+.heart::before{  
+    left:90px;  
+    transform:rotate(-45deg);  
+    transform-origin:0 100%;  
+}  
+.heart::after{  
+    left:0;  
+    transform:rotate(45deg);  
+    transform-origin:100% 100%;  
+}  
+@keyframes heartbeat{  
+    0%{transform:scale(1)}  
+    25%{transform:scale(1.1)}  
+    40%{transform:scale(1)}  
+    60%{transform:scale(1.15)}  
+    100%{transform:scale(1)}  
+}  
+.heart{  
+    animation:heartbeat 1.5s infinite;  
+}  
+  
+/* BUTTON */  
+button{  
+    margin-top:25px;  
+    padding:14px 30px;  
+    border:none;  
+    border-radius:40px;  
+    background:linear-gradient(45deg,#ff1a75,#ff4da6);  
+    color:white;  
+    font-size:18px;  
+    cursor:pointer;  
+    transition:0.4s;  
+}  
+button:hover{  
+    transform:scale(1.1);  
+    box-shadow:0 0 25px #ff4da6;  
+}  
+  
+/* LETTER */  
+.letter{  
+    position:fixed;  
+    bottom:-100%;  
+    left:50%;  
+    transform:translateX(-50%);  
+    width:90%;  
+    max-width:500px;  
+    background:white;  
+    color:#333;  
+    padding:30px;  
+    border-radius:20px;  
+    transition:1.5s;  
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);  
+}  
+.letter.show{bottom:10%}  
+  
+/* PARTICLE HEARTS */  
+.particle{  
+    position:absolute;  
+    font-size:22px;  
+    pointer-events:none;  
+    animation:explode 2s forwards;  
+}  
+@keyframes explode{  
+    to{  
+        transform:translate(var(--x),var(--y)) scale(0);  
+        opacity:0;  
+    }  
+}  
+</style>  
+</head>  
+<body>  
+  
+<div class="intro">  
+    <h1 id="typeText"></h1>  
+</div>  
+  
+<canvas id="universe"></canvas>  
+  
+<div class="card" id="mainCard">  
+    <div class="heart"></div>  
+    <h2>Pentru cea mai specială persoană din viața mea</h2>  
+    <button onclick="openLetter()">Deschide scrisoarea 💌</button>  
+</div>  
+  
+<div class="letter" id="letter">  
+    <h3>Dragostea mea,</h3>  
+    <p style="margin-top:15px;line-height:1.6;">  
+        Dacă universul ar avea un centru, acela ai fi tu.  
+        Dacă inima mea ar avea un nume, ar purta numele tău.  
+        Tot ce sunt devine mai frumos datorită ție.  
+        Te iubesc infinit ❤️  
+    </p>  
+</div>  
+  
+<script>  
+/* TYPEWRITER EFFECT */  
+const text="Într-un univers cu miliarde de stele... am ales doar una. Pe tine.";  
+let i=0;  
+function type(){  
+    if(i<text.length){  
+        document.getElementById("typeText").innerHTML+=text.charAt(i);  
+        i++;  
+        setTimeout(type,40);  
+    } else{  
+        setTimeout(()=>{  
+            document.querySelector(".intro").style.display="none";  
+            document.getElementById("mainCard").classList.add("show");  
+        },1000);  
+    }  
+}  
+type();  
+  
+/* UNIVERSE */  
+const canvas=document.getElementById("universe");  
+const ctx=canvas.getContext("2d");  
+canvas.width=window.innerWidth;  
+canvas.height=window.innerHeight;  
+  
+let stars=[];  
+for(let i=0;i<400;i++){  
+    stars.push({  
+        x:Math.random()*canvas.width,  
+        y:Math.random()*canvas.height,  
+        r:Math.random()*1.5,  
+        speed:Math.random()*0.5+0.2  
+    });  
+}  
+function animate(){  
+    ctx.clearRect(0,0,canvas.width,canvas.height);  
+    ctx.fillStyle="white";  
+    stars.forEach(s=>{  
+        ctx.beginPath();  
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);  
+        ctx.fill();  
+        s.y+=s.speed;  
+        if(s.y>canvas.height) s.y=0;  
+    });  
+    requestAnimationFrame(animate);  
+}  
+animate();  
+  
+/* EXPLOSION HEART PARTICLES */  
+function explodeHearts(x,y){  
+    for(let i=0;i<30;i++){  
+        const p=document.createElement("div");  
+        p.className="particle";  
+        p.innerHTML="💖";  
+        p.style.left=x+"px";  
+        p.style.top=y+"px";  
+        p.style.setProperty("--x",(Math.random()*400-200)+"px");  
+        p.style.setProperty("--y",(Math.random()*400-200)+"px");  
+        document.body.appendChild(p);  
+        setTimeout(()=>p.remove(),2000);  
+    }  
+}  
+  
+/* OPEN LETTER */  
+function openLetter(){  
+    document.getElementById("letter").classList.add("show");  
+    explodeHearts(window.innerWidth/2,window.innerHeight/2);  
+    if(navigator.vibrate) navigator.vibrate([200,100,200]);  
+}  
+</script>  
+  
+</body>  
+</html>  
